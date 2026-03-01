@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Astronomical Computation Engineer</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.5;
+      }
+      header {
+        padding: 16px 16px 8px 16px;
+        border-bottom: 1px solid rgba(127,127,127,0.3);
+      }
+      main {
+        padding: 16px;
+        max-width: 920px;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0;
+      }
+      .content {
+        margin-top: 12px;
+      }
+      .content img {
+        max-width: 100%;
+        height: auto;
+      }
+      a {
+        word-break: break-word;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Astronomical Computation Engineer</h1>
+    </header>
+    <main>
+      <div class="content">
+        <p><strong>About Turing:</strong></p><p>Based in San Francisco, California, Turing is the world’s leading research accelerator for frontier AI labs and a trusted partner for global enterprises deploying advanced AI systems.</p><p>Turing supports customers in two ways: first, by accelerating frontier research with high-quality data, advanced training pipelines, plus top AI researchers who specialize in coding, reasoning, STEM, multilinguality, multimodality, and agents; and second, by applying that expertise to help enterprises transform AI from proof of concept into proprietary intelligence with systems that perform reliably, deliver measurable impact, and drive lasting results on the P&amp;L</p><p><br></p><p><strong>About the role</strong></p><p>You are an engineer or computer scientist who has taken a deep interest in Vedic Astrology and can bridge the gap between traditional Jyotish calculations and modern computational astronomy. Your primary role is to programmatically verify planetary position calculations using Python astronomical libraries, validate Ayanamsa transformations, and create code-based verification scripts that serve as ground-truth generators for the evaluation dataset. You are equally comfortable debugging a Swiss Ephemeris call as you are discussing Nirayana vs Sayana coordinate systems.</p><p><br></p><p><strong>Key Responsibilities</strong></p><ul>  <li>Write Python verification scripts using pyswisseph (Swiss Ephemeris Python bindings) and/or Skyfield to independently compute and verify: Planetary longitudes (geocentric, apparent) for any given date/time/location, Nirayana longitude conversion by applying specified Ayanamsa (Lahiri, Krishnamurti, Raman, etc.), Ascendant (Lagna) degree computation for given birth data, House cusp calculations (Equal, Placidus, Koch, or Whole Sign systems), Nakshatra and Pada determination from computed longitude, Sunrise/Sunset times for given coordinates and dates</li>  <li>Build automated test harnesses that validate batches of Kundali computation problems against ephemeris-derived ground truth</li>  <li>Create 10-15 code-verified evaluation problems per month where the ground truth is algorithmically generated and independently verified</li>  <li>Document discrepancies between different ephemeris sources and Ayanamsa systems, with quantified error margins</li>  <li>Develop utility scripts for Panchang element computation: Tithi from Sun-Moon elongation, Nakshatra from Moon longitude, Yoga from Sun+Moon longitude, Karana from Tithi subdivision</li>  <li>Create a verification pipeline that can be used by non-coding team members to spot-check their manually created problems</li>  <li>Collaborate with classical scholars (Roles A-D) to translate traditional calculation methods into code and identify edge cases</li></ul><p><strong>Required Qualifications</strong></p><ul>  <li>Bachelor's or Master's degree in Computer Science, Software Engineering, Physics, Astronomy, or Mathematics</li>  <li>Minimum 3 years of professional Python development experience</li>  <li>Demonstrated proficiency with at least one of the following astronomical computation libraries: pyswisseph (Python extension to the Swiss Ephemeris — github.com/astrorigin/pyswisseph): Provides high-precision planetary position computation, house cusp calculation, Ayanamsa application, eclipse computation, and all major coordinate transformations used in both Western and Vedic astrology. Must understand functions like swe_calc_ut(), swe_houses(), swe_set_sid_mode() for sidereal/Nirayana calculations; Skyfield (Elegant astronomy for Python — github.com/skyfielders/python-skyfield): Modern Pythonic library for high-accuracy positional astronomy using JPL ephemeris data. Must understand loading ephemeris files (de421.bsp), computing planetary positions, coordinate transforms (ecliptic, equatorial), and time scale handling (UT1, TDB, TT)</li>  <li>Understanding of the conceptual difference between Sayana (tropical) and Nirayana (sidereal) coordinate systems and how Ayanamsa bridges them</li>  <li>Familiarity with astronomical time systems (UT, UTC, IST, Julian Date) and coordinate systems (ecliptic longitude/latitude, right ascension/declination)</li>  <li>Basic understanding of Vedic Astrology concepts: Rashi, Nakshatra, Lagna, Bhava, Graha — enough to understand what the calculations mean in Jyotish context</li>  <li>Strong documentation skills — ability to write clear, reproducible code with comments explaining both the astronomical and astrological significance of each computation step</li></ul><p><strong>Preferred / Nice-to-Have</strong></p><ul>  <li>Active contributions to open-source Jyotish or astronomy projects</li>  <li>Experience with Jyotish software development (web apps, mobile apps, or desktop tools for horoscope generation)</li>  <li>Knowledge of DE430/DE431 JPL ephemeris files and their precision characteristics</li>  <li>Understanding of Surya Siddhanta algorithms and how they compare to modern ephemeris</li>  <li>Published work or blog posts on computational astrology</li>  <li>Familiarity with Lahiri vs Krishnamurti vs Raman Ayanamsa values and their year-by-year differences</li>  <li>Experience with geodetic calculations (latitude/longitude to local sidereal time conversion)</li></ul><p><strong>Tools &amp; Technologies</strong></p><ul>  <li>Python 3.8+ with NumPy, pandas, datetime/pytz</li>  <li>pyswisseph (pip install pyswisseph) — Swiss Ephemeris bindings for planetary computation</li>  <li>Skyfield (pip install skyfield) — JPL-ephemeris-based positional astronomy</li>  <li>astropy (for coordinate transforms and time handling, if familiar)</li>  <li>Jupyter Notebook for interactive verification and documentation</li>  <li>Git / GitHub for version control of verification scripts</li>  <li>Jyotish software (Jagannatha Hora, etc.) for cross-validation</li></ul>
+      </div>
+    </main>
+  </body>
+</html>

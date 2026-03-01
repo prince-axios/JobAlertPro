@@ -1,0 +1,89 @@
+name: Turing Job Notifier
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 * * * *" # every hour
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  # If a new hourly run starts while an old one is still running/queued, cancel the old one.
+  # This prevents Pages deployment queue pile-ups and timeouts.
+  cancel-in-progress: true
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Create .env (from repo secrets)
+        run: |
+          cat > .env <<'EOF'
+          PUSHOVER_TOKEN=${{ secrets.PUSHOVER_TOKEN }}
+          PUSHOVER_USER=${{ secrets.PUSHOVER_USER }}
+          EOF
+
+      - name: Generate alert pages + update DB + notify
+        run: |
+          python main.py \
+            --db ./jobs.sqlite3 \
+            --notify \
+            --alerts-dir ./site/alerts \
+            --alerts-base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/alerts"
+
+      - name: Detect changes
+        id: changes
+        run: |
+          # If nothing changed (no new jobs, pages unchanged), skip commit + Pages deploy to avoid queue timeouts.
+          # Robust: porcelain lines start with 2 status chars + space; path starts at column 4.
+          changed_paths="$(git status --porcelain=v1 | cut -c4-)"
+          if echo "$changed_paths" | grep -qE '^(jobs\.sqlite3|site/)'; then
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit DB + alerts
+        if: steps.changes.outputs.has_changes == 'true'
+        run: |
+          git config user.name "prince-axios"
+          git config user.email "102733564+prince-axios@users.noreply.github.com"
+          git add jobs.sqlite3 site
+          git commit -m "Update jobs DB + alerts" || exit 0
+          git push
+
+      - name: Configure Pages
+        if: steps.changes.outputs.has_changes == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: steps.changes.outputs.has_changes == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
+
+      - name: Deploy to GitHub Pages
+        if: steps.changes.outputs.has_changes == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4

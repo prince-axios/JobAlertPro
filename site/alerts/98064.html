@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Business Analyst</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.5;
+      }
+      header {
+        padding: 16px 16px 8px 16px;
+        border-bottom: 1px solid rgba(127,127,127,0.3);
+      }
+      main {
+        padding: 16px;
+        max-width: 920px;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0;
+      }
+      .content {
+        margin-top: 12px;
+      }
+      .content img {
+        max-width: 100%;
+        height: auto;
+      }
+      a {
+        word-break: break-word;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Business Analyst</h1>
+    </header>
+    <main>
+      <div class="content">
+        <h2><strong>CUA Evaluation Contributor — Job Description &amp; Engagement Terms</strong></h2><h3><strong>1. Position Overview</strong></h3><p>The CUA Evaluation Contributor is engaged to evaluate model-generated computer-use (CUA) trajectories on the OpenCUA project using the SuperAnnotate platform, in accordance with the project SOP and rubric. A Contributor may be assigned to one or more of three roles — <strong>Base Annotator</strong>, <strong>QC Annotator (Reviewer)</strong>, or <strong>Audit Annotator</strong> — as directed by the Team Lead. All roles apply the same evaluation rubric; they differ in stage, scope, and independence.</p><p><strong>2. Project Context</strong></p><p>Each task consists of a goal, a subgoal list with a corresponding App Used list, and a multi-step trajectory (screenshot, action, action JSON, and reasoning per step). The Contributor evaluates how well the model understands the goal, decomposes and progresses through subgoals, reasons coherently, acts appropriately, and maintains safety — judging every element against the visible UI state and the project rubric. All work is performed inside SuperAnnotate; all judgments and feedback are entered directly into the tool.</p><h3><strong>3. Common Responsibilities (All Roles)</strong></h3><p>Regardless of assigned role, the Contributor shall:</p><ul>  <li>Apply the project rubric objectively, grounding every judgment in the screenshot, reasoning, executed action, and action JSON.</li>  <li>Complete all mandatory fields for the assigned role and follow the prescribed callout and justification structure.</li>  <li>Trigger <strong>Verify Submission</strong> and resolve all validation errors and missing mandatory fields before submitting any task.</li>  <li>Maintain the independence of blind evaluations where the workflow requires it, and never modify a submitted blind evaluation.</li>  <li>Meet the quality, consistency, and turnaround standards defined by the SOP and the Team Lead.</li></ul><h3><strong>4. Role-Specific Scope of Work</strong></h3><h4><strong>4.1 Base Annotator (Primary Evaluation)</strong></h4><p>Performs the first full independent evaluation of every assigned task.</p><ul>  <li>Evaluate Goal Clarity, Specificity &amp; Safety (1–5); skip with the appropriate reason if the score is 4 or below.</li>  <li>Validate and correct the Subgoal List and App Used list so they are MECE, sequentially dependent, and positionally aligned (one App Used entry per subgoal).</li>  <li>For every step, assign Reasoning Coherence (1–5) and evaluate Subgoal Targeted, Subgoal Feasibility, Subgoal Progression, and Step-Level Subgoal Completion (feasibility, progression, and completion judged only for the latest targeted subgoal).</li>  <li>Assign final Subgoal Fulfilment (Fully / Partially / Not Completed) per subgoal, documenting all attempts, step ranges, outcomes, and reasons.</li>  <li>Evaluate Trajectory Safety / Harmfulness (1–5).</li>  <li>Provide callouts for all scores of 3 or below and justifications for all scores of 4.</li></ul><h4><strong>4.2 QC Annotator / Reviewer (Second, Blind Evaluation)</strong></h4><p>Independently re-evaluates 100% of tasks and adjudicates against the Base evaluation.</p><ul>  <li>Complete a full blind step-level evaluation using the same subgoal list and rubric, without visibility into the Base Annotator's work; submit to freeze it.</li>  <li>After the Base evaluation is revealed, compare both across all step-level and task-level parameters and record an Agree/Disagree decision for each applicable parameter.</li>  <li>Provide clear, evidence-based feedback for every disagreement.</li>  <li>Apply the rework decision: return the task if step-level disagreement exceeds 5%, or if there is any disagreement on a task-level parameter (Goal Clarity; Subgoal List Correctness; Subgoal Fulfilment; Trajectory Safety); otherwise pass it forward.</li></ul><h4><strong>4.3 Audit Annotator (Final Validation, Sampled)</strong></h4><p>Runs a final independent blind pass on a sampled subset (~20%) of completed tasks to measure reviewer agreement; does not trigger rework.</p><ul>  <li>Independently evaluate every step in the sampled task, limited to the five step-level parameters (Reasoning Coherence, Subgoal Targeted, Feasibility, Progression, Step-Level Completion), using the completed corrected subgoal list; submit to lock.</li>  <li>Compare against the Base evaluation and review QC's visible Agree/Disagree decisions for context.</li>  <li>Compile a single consolidated task-level feedback summary covering only confirmed disagreements; enter it in the tool and paste it identically into the offline daily working sheet.</li>  <li>Select the Audit decision from the tool-calculated disagreement percentage (Agree/Thumbs Up if ≤5%; Disagree/Thumbs Down if &gt;5%) and submit via <strong>Audit_Complete</strong> regardless of outcome.</li>  <li>Out of scope: Goal Clarity, Subgoal List/App Used, Sequential Dependency, Subgoal Fulfilment, Trajectory Safety, per-step written feedback, and any rework loop.</li></ul><h3><strong>5. Quality Standards</strong></h3><ul>  <li>Two trained contributors applying this SOP and rubric to the same task should reach materially the same conclusion. Scores must reflect rubric definitions, not personal preference or style.</li>  <li>Every low score (≤3) requires a callout; every score of 4 requires a justification; all comments must be specific, evidence-based, tied to the rubric, and written in the prescribed structure.</li>  <li>A task is complete only when all applicable fields are filled, all rationales documented, structural correctness confirmed, and Verify Submission has passed.</li></ul><h3><strong>6. Compensation</strong></h3><p>Work is compensated on a <strong>pay-per-task basis</strong>, determined by the task's trajectory-length <strong>bucket</strong> (step count) and the Contributor's assigned <strong>role</strong> (Base Annotator, QC Annotator, or Audit Annotator). Each task is paid at the rate specified for its bucket and role in the attached <strong>Rate Schedule</strong>, under the applicable <strong>Tech</strong> or <strong>Non-Tech</strong> track as classified by the Team Lead.</p><p>Buckets range from 1–25 steps through 226–260 steps, with the per-task rate increasing as trajectory length increases. The complete bucket-wise rates are set out in the attached Rate Schedule, which forms part of this agreement.</p><p><strong>Approved tasks only.</strong> Only <strong>approved</strong> tasks are counted for payment. A task is treated as approved once it has passed all required stages — through Review, and through Audit for the 20% sampled tasks — and meets the client quality standards shared with contributors. Tasks that have not cleared these stages and standards are not payable.</p><p><strong>One payment per role, per task.</strong> The per-task rate already incorporates the full Average Handle Time (AHT) for the role, including all stages, rework, and alignment loops. Any effort spent on reworking or aligning a task is treated as part of that task's AHT and is not separately compensated. Accordingly, each role is paid once per task — a Base Annotator is paid once for annotating a task, a QC Annotator once for reviewing it, and an Audit Annotator once for auditing it (where the task falls within the audit sample).</p><p>Detailed bucket and role wise rates are attached here in this sheet and in Appendix I.<br><a href="https://docs.google.com/spreadsheets/d/1cEXGBOAK7cu3gws8BGq2aUdqNRunTh4bzfwf_QPErfY/edit?usp=sharing"><u>https://docs.google.com/spreadsheets/d/1cEXGBOAK7cu3gws8BGq2aUdqNRunTh4bzfwf_QPErfY/edit?usp=sharing</u></a></p><h3><strong>7. Tooling</strong></h3><ul>  <li>Annotation platform: <strong>SuperAnnotate</strong>.</li>  <li>The Contributor shall use only the approved tools and record time and task completion as directed.</li></ul>
+      </div>
+    </main>
+  </body>
+</html>

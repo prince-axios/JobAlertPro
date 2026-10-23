@@ -22,6 +22,9 @@ def fetch_all_jobs(*, delay_seconds: float = 1.0) -> dict[str, Any]:
                 json=DEFAULT_PAYLOAD,
                 timeout=30,
             )
+            if not r.ok:
+                # Surface why we were rejected (rate limit vs. WAF/bot block) in the Actions log.
+                print(f"micro1 API error {r.status_code}: {r.text[:500]!r} headers={dict(r.headers)}")
             r.raise_for_status()
             body = r.json()
             batch = body.get("data") or []

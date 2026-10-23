@@ -41,6 +41,7 @@ jobs:
         run: |
           cat > .env <<'EOF'
           PUSHOVER_TOKEN=${{ secrets.PUSHOVER_TOKEN }}
+          PUSHOVER_TOKEN_MICRO1=${{ secrets.PUSHOVER_TOKEN_MICRO1 }}
           PUSHOVER_USER=${{ secrets.PUSHOVER_USER }}
           EOF
 
@@ -52,24 +53,34 @@ jobs:
             --alerts-dir ./site/alerts \
             --alerts-base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/alerts"
 
+      - name: Update micro1 DB + notify
+        # Independent of the Turing step: a failure on one portal shouldn't block the other.
+        if: ${{ !cancelled() }}
+        run: |
+          python micro1_main.py \
+            --db ./micro1_jobs.sqlite3 \
+            --notify
+
       - name: Detect changes
         id: changes
+        if: ${{ !cancelled() }}
         run: |
           # If nothing changed (no new jobs, pages unchanged), skip commit + Pages deploy to avoid queue timeouts.
           # Robust: porcelain lines start with 2 status chars + space; path starts at column 4.
           changed_paths="$(git status --porcelain=v1 | cut -c4-)"
-          if echo "$changed_paths" | grep -qE '^(jobs\.sqlite3|site/)'; then
+          if echo "$changed_paths" | grep -qE '^(jobs\.sqlite3|micro1_jobs\.sqlite3|site/)'; then
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
           else
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Commit DB + alerts
-        if: steps.changes.outputs.has_changes == 'true'
+        # Commit even if one portal step failed, so the other portal's DB isn't lost (and re-notified next run).
+        if: ${{ !cancelled() && steps.changes.outputs.has_changes == 'true' }}
         run: |
           git config user.name "prince-axios"
           git config user.email "102733564+prince-axios@users.noreply.github.com"
-          git add jobs.sqlite3 site
+          git add jobs.sqlite3 micro1_jobs.sqlite3 site
           git commit -m "Update jobs DB + alerts" || exit 0
           git push
 

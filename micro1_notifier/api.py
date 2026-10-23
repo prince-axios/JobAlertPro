@@ -1,3 +1,4 @@
+import os
 import time
 from typing import Any
 
@@ -14,6 +15,11 @@ def fetch_all_jobs(*, delay_seconds: float = 1.0) -> dict[str, Any]:
 
     with requests.Session() as s:
         s.headers.update(DEFAULT_HEADERS)
+        # micro1's load balancer 403s GitHub's datacenter IPs, so optionally go through a proxy
+        # (e.g. http://user:pass@host:port). Never print this value: it contains credentials.
+        proxy = (os.environ.get("MICRO1_PROXY_URL", "") or "").strip()
+        if proxy:
+            s.proxies = {"http": proxy, "https": proxy}
         page = 1
         while True:
             r = s.post(

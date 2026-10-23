@@ -42,6 +42,7 @@ jobs:
           cat > .env <<'EOF'
           PUSHOVER_TOKEN=${{ secrets.PUSHOVER_TOKEN }}
           PUSHOVER_TOKEN_MICRO1=${{ secrets.PUSHOVER_TOKEN_MICRO1 }}
+          MICRO1_PROXY_URL=${{ secrets.MICRO1_PROXY_URL }}
           PUSHOVER_USER=${{ secrets.PUSHOVER_USER }}
           EOF
 

@@ -13,11 +13,13 @@ Create a `.env` next to the scripts (gitignored):
 PUSHOVER_USER=<your user key>
 PUSHOVER_TOKEN=<turing app token>
 PUSHOVER_TOKEN_MICRO1=<micro1 app token>
+MICRO1_PROXY_URL=<optional, http://user:pass@host:port>
 ```
 
 Run `python micro1_main.py --notify`. On the first run (empty DB) jobs are stored silently;
 pass `--notify-on-seed` to be notified for those too.
 
 ## GitHub Actions
-Add repo secrets `PUSHOVER_USER`, `PUSHOVER_TOKEN` and `PUSHOVER_TOKEN_MICRO1`.
+Add repo secrets `PUSHOVER_USER`, `PUSHOVER_TOKEN` and `PUSHOVER_TOKEN_MICRO1` and `MICRO1_PROXY_URL`.
+micro1's API blocks GitHub's datacenter IPs (403 from its load balancer), so micro1 requests go through the proxy.
 The hourly workflow runs each portal, then commits the DBs and alert pages.

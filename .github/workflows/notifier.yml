@@ -1,4 +1,4 @@
-name: Turing Job Notifier
+name: Job Notifier
 
 on:
   workflow_dispatch:

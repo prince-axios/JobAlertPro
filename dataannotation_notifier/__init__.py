@@ -1,0 +1,1 @@
+"""DataAnnotation job notifier package."""

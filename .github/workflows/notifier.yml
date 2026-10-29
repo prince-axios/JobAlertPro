@@ -45,6 +45,8 @@ jobs:
           MICRO1_PROXY_URL=${{ secrets.MICRO1_PROXY_URL }}
           PUSHOVER_TOKEN_SME=${{ secrets.PUSHOVER_TOKEN_SME }}
           SME_PROXY_URL=${{ secrets.SME_PROXY_URL }}
+          PUSHOVER_TOKEN_DATAANNOTATION=${{ secrets.PUSHOVER_TOKEN_DATAANNOTATION }}
+          DATAANNOTATION_PROXY_URL=${{ secrets.DATAANNOTATION_PROXY_URL }}
           PUSHOVER_USER=${{ secrets.PUSHOVER_USER }}
           EOF
 
@@ -71,6 +73,13 @@ jobs:
             --db ./sme_jobs.sqlite3 \
             --notify
 
+      - name: Update DataAnnotation DB + notify
+        if: ${{ !cancelled() }}
+        run: |
+          python dataannotation_main.py \
+            --db ./dataannotation_jobs.sqlite3 \
+            --notify
+
       - name: Detect changes
         id: changes
         if: ${{ !cancelled() }}
@@ -78,7 +87,7 @@ jobs:
           # If nothing changed (no new jobs, pages unchanged), skip commit + Pages deploy to avoid queue timeouts.
           # Robust: porcelain lines start with 2 status chars + space; path starts at column 4.
           changed_paths="$(git status --porcelain=v1 | cut -c4-)"
-          if echo "$changed_paths" | grep -qE '^(jobs\.sqlite3|micro1_jobs\.sqlite3|sme_jobs\.sqlite3|site/)'; then
+          if echo "$changed_paths" | grep -qE '^(jobs\.sqlite3|micro1_jobs\.sqlite3|sme_jobs\.sqlite3|dataannotation_jobs\.sqlite3|site/)'; then
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
           else
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
@@ -92,7 +101,7 @@ jobs:
           git config user.email "102733564+prince-axios@users.noreply.github.com"
           git add jobs.sqlite3 site
           # A portal DB doesn't exist yet if its step failed before creating it.
-          for db in micro1_jobs.sqlite3 sme_jobs.sqlite3; do
+          for db in micro1_jobs.sqlite3 sme_jobs.sqlite3 dataannotation_jobs.sqlite3; do
             if [ -f "$db" ]; then git add "$db"; fi
           done
           git commit -m "Update jobs DB + alerts" || exit 0

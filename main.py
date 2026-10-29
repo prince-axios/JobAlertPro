@@ -128,7 +128,7 @@ def main() -> int:
                     token=token,
                     user=user,
                     title="",
-                    device="Galaxy_S25_Ultra",
+
                     message=message,
                     html=False,
                     url=alert_url or None,

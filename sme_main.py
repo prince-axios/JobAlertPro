@@ -4,7 +4,6 @@ import sqlite3
 from pathlib import Path
 
 from sme_notifier.api import fetch_all_jobs
-from sme_notifier.constants import DEFAULT_DEVICE
 from sme_notifier.db import count_jobs, ensure_schema, upsert_jobs
 from sme_notifier.notify import apply_url, build_message
 from turing_notifier.dotenv_loader import load_dotenv
@@ -66,7 +65,8 @@ def main() -> int:
         )
         return 0
 
-    device = (os.environ.get("PUSHOVER_DEVICE", "") or "").strip() or DEFAULT_DEVICE
+    # Unset = all active devices. Set PUSHOVER_DEVICE (comma-separated names) to target specific ones.
+    device = (os.environ.get("PUSHOVER_DEVICE", "") or "").strip() or None
     for job in new_jobs:
         title, message = build_message(job)
         send_pushover_message(

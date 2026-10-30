@@ -22,6 +22,8 @@ PUSHOVER_TOKEN_DATAANNOTATION=<DataAnnotation app token>
 DATAANNOTATION_PROXY_URL=<optional, same format>
 ```
 
+Notifications go to all your active Pushover devices; set `PUSHOVER_DEVICE` (comma-separated names) to limit them.
+
 Run `python micro1_main.py --notify` (or `sme_main.py` / `dataannotation_main.py`). On the first run (empty DB) jobs are stored silently;
 pass `--notify-on-seed` to be notified for those too.
 

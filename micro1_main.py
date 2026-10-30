@@ -4,7 +4,6 @@ import sqlite3
 from pathlib import Path
 
 from micro1_notifier.api import fetch_all_jobs
-from micro1_notifier.constants import DEFAULT_DEVICE
 from micro1_notifier.db import count_jobs, ensure_schema, upsert_jobs
 from micro1_notifier.notify import build_message
 from turing_notifier.dotenv_loader import load_dotenv
@@ -66,7 +65,8 @@ def main() -> int:
         )
         return 0
 
-    device = (os.environ.get("PUSHOVER_DEVICE", "") or "").strip() or DEFAULT_DEVICE
+    # Unset = all active devices. Set PUSHOVER_DEVICE (comma-separated names) to target specific ones.
+    device = (os.environ.get("PUSHOVER_DEVICE", "") or "").strip() or None
     # Oldest first so the newest job ends up on top of the notification shade.
     for job in sorted(new_jobs, key=lambda j: j.get("date_posted") or ""):
         title, message = build_message(job)

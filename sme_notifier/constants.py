@@ -22,5 +22,3 @@ DEFAULT_HEADERS = {
     "Sec-Fetch-Mode": "cors",
     "Sec-Fetch-Site": "same-site",
 }
-
-DEFAULT_DEVICE = "Galaxy_S25_Ultra"

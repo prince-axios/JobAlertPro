@@ -12,5 +12,3 @@ DEFAULT_HEADERS = {
         "(KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
     ),
 }
-
-DEFAULT_DEVICE = "Galaxy_S25_Ultra"
